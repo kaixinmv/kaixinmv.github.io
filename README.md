@@ -17,12 +17,16 @@
 <br>
 <br>
 
-<a href="https://kx.kxdj005.com/">
-  <img src="https://img.shields.io/badge/🚀_备用线路_05-6366F1?style=for-the-badge" height="36" alt="备用线路5">
+<a href="http://kxh5.kxdj18.com/">
+  <img src="https://img.shields.io/badge/H5_在线播放_·_线路_1-6366F1?style=for-the-badge" height="36" alt="H5 在线播放 · 线路 1">
 </a>
 &nbsp;
-<a href="https://kx.kxdj006.com/">
-  <img src="https://img.shields.io/badge/⚡_备用线路_06-0EA5E9?style=for-the-badge" height="36" alt="备用线路6">
+<a href="http://kxh5.kxdj17.com/">
+  <img src="https://img.shields.io/badge/H5_在线播放_·_线路_2-0EA5E9?style=for-the-badge" height="36" alt="H5 在线播放 · 线路 2">
+</a>
+&nbsp;
+<a href="http://kxh5.kxdj16.com/">
+  <img src="https://img.shields.io/badge/H5_在线播放_·_线路_3-0D9488?style=for-the-badge" height="36" alt="H5 在线播放 · 线路 3">
 </a>
 
 <br>
@@ -41,17 +45,18 @@
 >
 > 点击右上角的 ⭐ Star 收藏本仓库，方便下次访问。
 >
-> 如果主站无法打开，请切换下方备用线路。
+> 如果主站无法打开，请切换到下方任一 H5 在线播放线路。
 
 ## 🌐 快捷访问
 
-请选择任意一条线路进入开心短剧。
+选择任一 H5 线路，即可在浏览器中观看短剧。
 
 | 访问线路 | 网站地址 | 快捷入口 |
 | :--- | :--- | :---: |
 | 🏆 **官方网站** | [www.kxdj002.com](https://www.kxdj002.com/) | [**立即访问 ↗**](https://www.kxdj002.com/) |
-| 🚀 开心短剧 5 号线路 | [kx.kxdj005.com](https://kx.kxdj005.com/) | [点击进入 ↗](https://kx.kxdj005.com/) |
-| ⚡ 开心短剧 6 号线路 | [kx.kxdj006.com](https://kx.kxdj006.com/) | [点击进入 ↗](https://kx.kxdj006.com/) |
+| 🚀 H5 在线播放 · 线路 1 | [kxh5.kxdj18.com](http://kxh5.kxdj18.com/) | [立即播放 ↗](http://kxh5.kxdj18.com/) |
+| ⚡ H5 在线播放 · 线路 2 | [kxh5.kxdj17.com](http://kxh5.kxdj17.com/) | [立即播放 ↗](http://kxh5.kxdj17.com/) |
+| 🎬 H5 在线播放 · 线路 3 | [kxh5.kxdj16.com](http://kxh5.kxdj16.com/) | [立即播放 ↗](http://kxh5.kxdj16.com/) |
 
 > [!TIP]
 > 不同地区的网络访问速度可能有所不同，请选择适合自己的线路。
@@ -86,7 +91,7 @@
 | :--- | :--- | :---: |
 | 🤖 **Android** | 安卓手机 / 平板 | [下载 APK](https://qszyotsx0ogwf.xbvcya8sd.nziguqb.cn/c870b3c93cbc63ce) |
 | 🍎 **iOS** | iPhone / iPad | [苹果版下载](https://kx.kxdj008.com/api/v1/app/download/ios/) |
-| 💻 **Web** | 电脑 / 手机浏览器 | [网页版访问](https://www.kxdj002.com/) |
+| 💻 **Web** | 电脑 / 手机浏览器 | [线路 1](http://kxh5.kxdj18.com/) · [线路 2](http://kxh5.kxdj17.com/) · [线路 3](http://kxh5.kxdj16.com/) |
 
 ---
 
@@ -146,8 +151,9 @@
 
 如果当前网站无法正常打开，请尝试以下方式。
 
-- 切换到 [5 号备用线路](https://kx.kxdj005.com/)
-- 切换到 [6 号备用线路](https://kx.kxdj006.com/)
+- 切换到 [H5 在线播放 · 线路 1](http://kxh5.kxdj18.com/)
+- 切换到 [H5 在线播放 · 线路 2](http://kxh5.kxdj17.com/)
+- 切换到 [H5 在线播放 · 线路 3](http://kxh5.kxdj16.com/)
 - 更换浏览器或网络环境
 - 稍后重新访问
 
