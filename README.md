@@ -66,7 +66,7 @@
 
 <br>
 
-<a href="https://xnnito0io75u9k.xbvcya8sd.nziguqb.cn/3310d05f7b7e6b46">
+<a href="https://qszyotsx0ogwf.xbvcya8sd.nziguqb.cn/c870b3c93cbc63ce">
   <img src="https://img.shields.io/badge/Android_安卓版下载-16A34A?style=for-the-badge&logo=android&logoColor=white" height="44" alt="安卓版下载">
 </a>
 
@@ -84,7 +84,7 @@
 
 | 系统版本 | 支持设备 | 下载地址 |
 | :--- | :--- | :---: |
-| 🤖 **Android** | 安卓手机 / 平板 | [下载 APK](https://xnnito0io75u9k.xbvcya8sd.nziguqb.cn/3310d05f7b7e6b46) |
+| 🤖 **Android** | 安卓手机 / 平板 | [下载 APK](https://qszyotsx0ogwf.xbvcya8sd.nziguqb.cn/c870b3c93cbc63ce) |
 | 🍎 **iOS** | iPhone / iPad | [苹果版下载](https://kx.kxdj008.com/api/v1/app/download/ios/) |
 | 💻 **Web** | 电脑 / 手机浏览器 | [网页版访问](https://www.kxdj002.com/) |
 
@@ -160,7 +160,7 @@
 
 根据您的手机系统选择对应的下载入口。
 
-- 🤖 [Android 安卓版下载](https://xnnito0io75u9k.xbvcya8sd.nziguqb.cn/3310d05f7b7e6b46)
+- 🤖 [Android 安卓版下载](https://qszyotsx0ogwf.xbvcya8sd.nziguqb.cn/c870b3c93cbc63ce)
 - 🍎 [iOS 苹果版下载](https://kx.kxdj008.com/api/v1/app/download/ios/)
 
 下载前请核实应用来源及相关信息。
