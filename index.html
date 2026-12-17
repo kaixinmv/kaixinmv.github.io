@@ -2,6 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<script>
+// 永久页和帮助页共用。更换下载地址只改下方引号里的网址。
+window.DOWNLOAD = {
+  "android": "https://864L0D.3000y.cc/864L0D/default/apk/4435575163658104",
+  "ios": "https://kx.kxdj008.com/api/v1/app/download/ios/"
+};
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c0e16">
   <title>开心短剧 app 官方永久发布页</title>
@@ -9,7 +16,7 @@
   <meta name="keywords" content="开心短剧,开心短剧app,开心短剧ios,开心短剧apk,短剧,黄果app,黄豆app,短剧tv">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2217%22%20fill%3D%22%23f9a919%22%2F%3E%3Cpath%20fill%3D%22%23251e1a%22%20d%3D%22M24%2016L49%2032L24%2048Z%22%2F%3E%3C%2Fsvg%3E">
   <style>
-/* 布局由可用宽度决定，设备类型只用于提示。 */
+/* 布局由可用宽度决定，设备类型决定下载和帮助入口。 */
 :root {
   color-scheme: dark;
   --page: #0c0e16;
@@ -293,7 +300,26 @@ footer {
 }
 .btn:active, .version:active, .social:active { filter: brightness(.9); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  </style>
+  
+.app-pair{display:flex;flex-direction:column;min-width:0}
+.app-pair[hidden]{display:none!important}
+.app-pair .version{flex:1}
+.versions.single{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;flex:0}
+.install-guide{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;min-height:44px;padding:9px 5px;color:var(--muted);font-size:.85rem}
+.install-guide b{font-weight:550;color:var(--amber)}
+.install-guide:hover b{text-decoration:underline}
+.version[aria-disabled]{opacity:.65}
+
+.install-guide{cursor:pointer;list-style:none}
+.install-guide::-webkit-details-marker{display:none}
+.install-guide b::after{content:" ›"}
+.guide-box[open]>.install-guide b{font-size:0}
+.guide-box[open]>.install-guide b::after{content:"收起说明 ↑";font-size:.85rem}
+.guide-box[open] .guide-content{border-radius:15px;overflow:hidden;background:#fff;color:#19191c}
+.app-pair .version{flex:0 0 auto}
+.versions{grid-template-rows:auto;align-content:start;align-items:start}
+@media(min-width:540px) and (max-width:739px){.versions:has(.guide-box[open]){grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -384,23 +410,29 @@ footer {
     <section class="panel downloads" aria-labelledby="app-title">
       <div class="heading">
         <h2 id="app-title"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#phone" xlink:href="#phone"/></svg>App 下载</h2>
-        <p>按设备选择版本</p>
+        <p id="app-hint">按设备选择版本</p>
       </div>
       <div class="versions">
-        <a id="download-android" class="version android" href="https://864L0D.3000y.cc/864L0D/default/apk/4435575163658104" target="_blank" rel="noopener noreferrer" aria-label="下载安卓版，Android · APK">
+        <div class="app-pair" id="pair-android">
+        <a id="download-android" class="version android" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="下载安卓版，Android · APK">
           <span class="identity">
             <span class="tile"><svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#android" xlink:href="#android"/></svg></span>
             <span><span class="name">安卓版</span><span class="address">Android · APK</span></span>
           </span>
           <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#down" xlink:href="#down"/></svg>
         </a>
-        <a id="download-ios" class="version ios" href="https://kx.kxdj008.com/api/v1/app/download/ios/" target="_blank" rel="noopener noreferrer" aria-label="下载iOS 版，iPhone / iPad">
+        <details class="guide-box"><summary class="install-guide"><span>安卓安装遇到问题？</span><b>查看安装说明</b></summary><div class="guide-content" id="manual-android"></div></details>
+        </div>
+        <div class="app-pair" id="pair-ios">
+        <a id="download-ios" class="version ios" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="下载iOS 版，iPhone / iPad">
           <span class="identity">
             <span class="tile"><svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#apple" xlink:href="#apple"/></svg></span>
             <span><span class="name">iOS 版</span><span class="address">iPhone / iPad</span></span>
           </span>
           <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#down" xlink:href="#down"/></svg>
         </a>
+        <details class="guide-box"><summary class="install-guide"><span>iOS 安装遇到问题？</span><b>查看安装说明</b></summary><div class="guide-content" id="manual-ios"></div></details>
+        </div>
       </div>
     </section>
 
@@ -500,12 +532,12 @@ footer {
     },
     {
       "name": "安卓下载链接apk",
-      "url": "https://864L0D.3000y.cc/864L0D/default/apk/4435575163658104",
+      "url": "", "downloadKey": "android",
       "tag": ""
     },
     {
       "name": "ios苹果链接",
-      "url": "https://kx.kxdj008.com/api/v1/app/download/ios",
+      "url": "", "downloadKey": "ios",
       "tag": ""
     }
   ],
@@ -516,20 +548,35 @@ footer {
   "warning": "打开链接前请核对浏览器地址栏中的域名。\n请勿向陌生人透露密码、短信验证码或付款信息。",
   "tips": "如果当前线路打不开，请尝试其他入口，或稍后再试。\n手机用户可在浏览器菜单中选择「添加到主屏幕」，方便下次访问。"
 }</script>
+
 <script>
-/* 保留两种系统入口，只标注当前设备。页面加载时不请求外部资源。 */
 (function () {
   "use strict";
 
   var ua = navigator.userAgent || "";
   var mac = /Mac/i.test(navigator.platform || "");
   var ios = /iPad|iPhone|iPod/i.test(ua) || (mac && navigator.maxTouchPoints > 1);
-  var android = /Android/i.test(ua);
+  var android = /Android/i.test(ua) || (navigator.userAgentData || {}).platform === "Android";
   var current = ios ? "ios" : android ? "android" : "";
   var toast = document.getElementById("toast");
   var timer;
 
+  var config=window.DOWNLOAD || {};
+  ["android","ios"].forEach(function(os){
+    var button=document.getElementById("download-"+os);
+    var address=config[os] || "";
+    if(/^https:\/\/[^\s/]+/i.test(address)){
+      button.href=address;
+      button.removeAttribute("aria-disabled");
+    }else{
+      button.querySelector(".address").textContent="下载暂未开放";
+      button.setAttribute("aria-label","下载暂未开放");
+    }
+    document.getElementById("pair-"+os).hidden=!!current && os!==current;
+  });
   if (current) {
+    document.querySelector(".versions").classList.add("single");
+    document.getElementById("app-hint").textContent=ios?"iPhone / iPad":"Android";
     var link = document.getElementById("download-" + current);
     link.classList.add("current");
     link.setAttribute("aria-label", link.getAttribute("aria-label") + "，当前设备");
@@ -603,6 +650,141 @@ footer {
       case "page": copy(window.location.href.split("#")[0], "发布页网址"); break;
       case "copy": copy(button.dataset.value, "网址"); break;
       case "email": copy(button.dataset.value, "邮箱"); break;
+    }
+  });
+})();
+</script>
+<template id="instructions-android"><section id="android">
+<article class="download">
+<svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+<defs><radialGradient id="sunandroid" cx=".33" cy=".22" r=".84"><stop stop-color="#fff72d"/><stop offset=".72" stop-color="#ffcf00"/><stop offset="1" stop-color="#ff9900"/></radialGradient></defs>
+<rect x="9" y="19" width="82" height="72" rx="34" fill="url(#sunandroid)"/>
+<path d="M55 20Q60 1 84 7Q77 26 55 20" fill="#70c727"/>
+<path d="M20 44Q23 35 34 31" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M40 40Q40 36 45 38L68 52Q73 55 68 58L45 72Q40 74 40 69Z" fill="white"/></svg>
+<div class="info"><h1>开心短剧</h1><span>Android 安卓版</span>
+<div class="action"><a class="get" target="_blank" rel="noopener noreferrer" id="get-android" aria-disabled="true">暂未开放</a></div></div></article><h1 id="guide-android">安装包报毒解决方案</h1>
+<details><summary><i aria-hidden="true" class="big" style="--c:#00ae61">⚙</i>允许未知来源APP安装设置</summary><p>在手机「设置」里搜索“安装未知应用”，查看是哪个浏览器或文件管理器请求安装权限。若无法确认安装包来源，请取消安装，改用手机应用商店。安装结束后可在此撤销不再需要的授权。</p></details>
+<details><summary><i aria-hidden="true" class="big" style="--c:#f043a3">⚙</i>禁止安装恶意软件设置</summary><p>如果提示“恶意软件”或“高风险”，请取消安装并删除该安装包。打开手机自带的安全工具进行扫描。若怀疑误报，请把检测名称和应用版本发给开发者复核，保留系统防护。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:red"><svg viewBox="0 0 40 32" fill="currentColor"><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-66 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(0 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(66 20 29)"/></svg><small>HarmonyOS</small></i>鸿蒙纯净版安装APP和杀毒设置</summary><p>在「设置」→「关于手机」查看系统版本，再到华为应用市场查找对应的鸿蒙版本。若系统提示格式不支持，请向开发者确认是否提供适配包。纯净模式提示风险时请停止安装。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:red"><svg viewBox="0 0 40 32" fill="currentColor"><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-66 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(0 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(66 20 29)"/></svg></i>华为手机安装APP和杀毒设置</summary><p>在华为应用市场核对应用名称和开发者。若手机管家拦截了安装包，打开手机管家查看病毒查杀结果，记录风险名称。不要恢复被隔离的文件。</p></details>
+<details><summary><i aria-hidden="true" class="big" style="--c:#ff6900">mi</i>小米手机安装APP和杀毒设置</summary><p>在手机管家中查看安全扫描结果。如果提示应用冲突，先在「设置」→「应用管理」查找旧版本，回到原安装渠道更新。卸载前先备份本地数据。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:#00865d">oppo</i>OPPO手机安装APP和杀毒设置</summary><p>在软件商店查找对应应用。若提示安装包损坏，到浏览器下载记录里确认是否下载完整。若手机管家提示有害应用，取消安装并查看检测详情。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:#009ad7">vivo</i>VIVO手机安装APP和杀毒设置</summary><p>打开 i 管家查看安全检测结果。若只提示空间不足，请先清理不需要的下载文件，留出安装空间，再从应用商店重试。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:#009bd6">MEIZU</i>MEIZU手机安装APP和杀毒设置</summary><p>在「设置」→「关于手机」查看 Flyme 和系统版本，向开发者核对兼容性。若手机管家已拦截安装，记录提示原文并保留防护设置。</p></details>
+<details><summary><i aria-hidden="true" class="" style="--c:#0876ef"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 3Q28 3 35 8Q34 26 20 36Q6 26 5 8Q12 3 20 3ZM6 9L20 21L34 9"/></svg></i>腾讯手机管家安全设置</summary><p>打开腾讯手机管家，查看病毒查杀记录，核对被拦截的文件名和风险类型。若认为是误报，可通过软件内的反馈入口提交复核。复核前不要将安装包加入白名单。</p></details>
+</section></template>
+<template id="instructions-ios"><section id="ios">
+<article class="download">
+<svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+<defs><radialGradient id="sunios" cx=".33" cy=".22" r=".84"><stop stop-color="#fff72d"/><stop offset=".72" stop-color="#ffcf00"/><stop offset="1" stop-color="#ff9900"/></radialGradient></defs>
+<rect x="9" y="19" width="82" height="72" rx="34" fill="url(#sunios)"/>
+<path d="M55 20Q60 1 84 7Q77 26 55 20" fill="#70c727"/>
+<path d="M20 44Q23 35 34 31" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M40 40Q40 36 45 38L68 52Q73 55 68 58L45 72Q40 74 40 69Z" fill="white"/></svg>
+<div class="info"><h1>开心短剧</h1><span>iPhone 与 iPad</span>
+<div class="action"><a class="get" target="_blank" rel="noopener noreferrer" id="get-ios" aria-disabled="true">暂未开放</a></div></div></article>
+<article class="meta"><div>系统<b>iOS</b></div><div>类别<b>娱乐</b></div><div>语言<b>简中</b></div><div>平板<b>iPad</b></div></article>
+<article id="guide-ios">
+<h2>简介</h2>
+<p>请使用 Safari 浏览器打开已核实的下载页面。</p>
+<h3>如何安装</h3><ol>
+<li>轻点页面顶部的「获取」。若显示「暂未开放」，请等待发布方提供下载地址。如果进入 App Store，核对开发者后按系统提示下载即可。</li>
+<li>如果提示「描述文件已下载」，打开 iPhone 的「设置」，轻点账户下方的「已下载描述文件」。<em>下载描述文件不代表已安装 App。</em></li>
+<li>先查看签发者和配置内容。仅在确认是所属单位提供且确有需要时，才按管理员指引安装。普通影音应用若要求注册设备管理，请取消操作。</li>
+<li>回到主屏幕查找应用图标。若没有找到，向下轻扫并搜索应用名称。若图标打开的是网页，它可能只是网站快捷方式。</li>
+<li>没有自动跳转时，可到「设置」→「通用」→「VPN 与设备管理」查看已有配置。<em>不要为安装应用而移除已有的设备管理。</em></li>
+<li>等待 60 秒仍无响应，可以刷新 Safari 页面一次。若页面反复要求下载描述文件，请停止操作并向发布方核实。</li>
+</ol>
+</article>
+<article><h2>找不到「已下载描述文件」？</h2>
+<p>下载后超过 8 分钟仍未安装，系统会自动删除该描述文件。如果你只想观看短剧，建议先向发布方查询 App Store 链接或网页版。</p>
+<a href="https://support.apple.com/zh-cn/102400" rel="noreferrer">查看 Apple 官方说明 ↗</a></article>
+<article><h2>信息</h2><dl>
+<div><dt>应用名称</dt><dd>开心短剧</dd></div>
+<div><dt>适用设备</dt><dd>iPhone、iPad</dd></div>
+<div><dt>浏览器</dt><dd>Safari</dd></div>
+<div><dt>版本与大小</dt><dd>以下载页面为准</dd></div>
+</dl></article>
+</section></template>
+<template id="instructions-style"><style>
+*{box-sizing:border-box}
+:host{display:block;color-scheme:light;margin:0;color:#19191c;background:#eef3fc;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:640px;margin:24px auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 6px 32px #1e365612}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 5%;box-shadow:0 3px 12px #0000000e;position:relative}
+strong{display:flex;align-items:center;gap:7px;font-size:17px}
+strong:before{content:"▶";font:13px/26px system-ui;text-align:center;color:white;width:26px;border-radius:8px;background:linear-gradient(130deg,#ff8162,#ec358e)}
+nav{background:#f1f2f6;padding:4px;border-radius:30px;display:flex}
+nav a{color:#575864;padding:5px 17px;font-size:15px;text-decoration:none;border-radius:24px}
+a[aria-current]{color:#b81672;background:white;box-shadow:0 2px 7px #2523441a;font-weight:bold}
+section{padding:22px 5% 28px}
+h1{text-align:center;font-size:21px;margin:0 0 22px;font-weight:600}
+details{margin:0 0 16px;border-radius:42px;box-shadow:0 1px 9px #2722390d;border:1px solid #f1f1f4}
+summary{cursor:pointer;display:grid;grid-template-columns:58px 1fr 66px;align-items:center;text-align:center;padding:12px 4%;gap:8px;min-height:76px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"查看";font-size:15px;color:#d51b88;border:1px solid #ef53b1;border-radius:24px;padding:2px 0}
+details[open]{border-radius:22px;border-color:#f7cae4}
+details[open] summary:after{content:"收起";background:#fff1f9}
+details p{font-size:15px;color:#484954;margin:0 6%;border-top:1px solid #eee;padding:14px 0 18px;line-height:1.85}
+i{font:700 16px/1.1 Arial,sans-serif;letter-spacing:-.6px;color:var(--c)}
+i.big{font-size:33px}
+i svg{display:block;width:34px;margin:auto}
+small{display:block;font-size:9px;letter-spacing:0;color:#333}
+#ios{background:#f2f2f7;padding:18px 4%}
+article{background:white;padding:22px 5%;border-radius:17px;margin-bottom:15px}
+h2{font-size:19px;margin:0 0 12px}
+article p{margin:0 0 14px}
+ol{padding:0;list-style:none;counter-reset:steps;margin:0}
+li{position:relative;padding-left:30px;counter-increment:steps;margin-top:16px}
+li:before{content:counter(steps) ".";position:absolute;left:0;color:#0072da;font-weight:700}
+em{color:#c42b42;font-style:normal;font-weight:600}
+article a{color:#006bc7}
+footer{text-align:center;font-size:13px;color:#666979;padding:16px 6% 24px}
+@media(max-width:640px){main{margin:0;border-radius:0;min-height:100vh}summary{grid-template-columns:45px 1fr 51px;font-size:14px;min-height:64px;gap:5px;padding:10px 3%}summary:after{font-size:14px}i{font-size:13px}details{margin-bottom:13px}nav a{padding:5px 13px}section{padding-inline:4%}}
+@media(max-width:365px){summary{grid-template-columns:41px 1fr 44px;font-size:13px}nav a{padding:4px 9px}}
+
+[hidden]{display:none!important}
+header{background:#fff;box-shadow:none;padding:12px 4%}
+header strong{font-size:15px;font-weight:500;color:#61616a}
+header strong:before{display:none}
+#ios{padding:13px 3.8%;font-size:clamp(15px,3.7vw,17px);line-height:1.55}
+#ios article{border-radius:14px;padding:18px 4%;margin-bottom:12px}
+#ios h2{font-size:21px;margin:0 0 12px}
+#ios h3{font-size:16px;margin:18px 0 6px}
+#ios li{margin-top:9px;padding-left:28px}
+.download{display:flex;align-items:center;gap:4%;--accent:#007aff}
+#android .download{--accent:#d41b80;padding:0 1% 20px;margin-bottom:22px;border-bottom:1px solid #efeff3}
+.logo{width:24%;max-width:104px;flex:none;aspect-ratio:1;box-shadow:0 5px 12px #35230012;border-radius:22%;background:white}
+.info{flex:1;min-width:0}
+.info h1{text-align:left;font-size:20px;font-weight:700;margin:0;line-height:1.3}
+.info span,.meta,dt{color:#696971;font-size:14px}
+.action{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.get{display:inline-block;min-width:80px;padding:7px 19px;background:var(--accent);color:white;text-decoration:none;text-align:center;border-radius:30px;font-size:16px;font-weight:bold;line-height:1.45}
+.get:active{filter:brightness(.85)}
+.get[aria-disabled]{background:#e9eaf0;color:#666875;font-size:14px;cursor:default}
+.action a:not(.get){color:var(--accent);font-size:14px;text-decoration:none}
+#ios .meta{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;text-align:center;font-size:13px}
+.meta div+div{border-left:1px solid #e6e6eb}
+.meta b{display:block;font-size:clamp(15px,4vw,19px);color:#585862}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
+dl div:last-child{border:0;padding-bottom:0}dd{margin:0;text-align:right}
+@media(max-width:360px){.action{gap:7px}.get{min-width:65px;padding:7px 12px}.info span,.action a:not(.get){font-size:13px}}
+
+#android{background:white}h1,h2,h3{line-height:1.45}#ios article{padding:14px 5%}.action a:not(.get){display:none}#ios{font-size:15px}#ios h2{font-size:18px}section{padding:16px 3%}summary{grid-template-columns:42px 1fr 44px;font-size:14px;gap:5px;padding:9px 3%;min-height:60px}summary:after{font-size:13px}i{font-size:12px}.info h1{font-size:18px}.info span{font-size:13px}#ios .meta{font-size:12px}.meta b{font-size:14px}.download{margin-top:0}
+</style></template>
+<script>
+(function(){
+  ["android","ios"].forEach(function(os){
+    var host=document.getElementById("manual-"+os);
+    var root=host.attachShadow({mode:"open"});
+    root.appendChild(document.getElementById("instructions-style").content.cloneNode(true));
+    root.appendChild(document.getElementById("instructions-"+os).content.cloneNode(true));
+    var source=document.getElementById("download-"+os);
+    var button=root.getElementById("get-"+os);
+    if(source.hasAttribute("href")){
+      button.href=source.href;
+      button.textContent=os==="ios"?"获取":"安卓下载";
+      button.removeAttribute("aria-disabled");
     }
   });
 })();
