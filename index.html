@@ -425,14 +425,14 @@ footer {
       </div>
       <div class="versions">
         <div class="app-pair" id="pair-android">
-        <a id="download-android" class="version android" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="下载安卓版，Android · APK">
+        <a id="download-android" class="version android" aria-disabled="true" target="_blank" rel="noopener" referrerpolicy="strict-origin" aria-label="下载安卓版，Android · APK">
           <span class="identity">
             <span class="tile"><svg class="mark" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#android" xlink:href="#android"/></svg></span>
             <span><span class="name">安卓版</span><span class="address">Android · APK</span></span>
           </span>
           <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#down" xlink:href="#down"/></svg>
         </a>
-        <a id="apk-backup" hidden target="_blank" rel="noopener noreferrer">下载没反应？使用备用链接</a>
+        <a id="apk-backup" hidden target="_blank" rel="noopener" referrerpolicy="strict-origin">下载没反应？使用备用链接</a>
         <details class="guide-box"><summary class="install-guide"><span>安卓安装遇到问题？</span><b>查看安装说明</b></summary><div class="guide-content" id="manual-android"></div></details>
         </div>
         <div class="app-pair" id="pair-ios">
@@ -675,7 +675,7 @@ footer {
 <path d="M20 44Q23 35 34 31" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
 <path d="M40 40Q40 36 45 38L68 52Q73 55 68 58L45 72Q40 74 40 69Z" fill="white"/></svg>
 <div class="info"><h1>开心短剧</h1><span>Android 安卓版</span>
-<div class="action"><a class="get" target="_blank" rel="noopener noreferrer" id="get-android" aria-disabled="true">暂未开放</a></div></div></article><h1 id="guide-android">安装包报毒解决方案</h1>
+<div class="action"><a class="get" target="_blank" rel="noopener" referrerpolicy="strict-origin" id="get-android" aria-disabled="true">暂未开放</a></div></div></article><h1 id="guide-android">安装包报毒解决方案</h1>
 <details><summary><i aria-hidden="true" class="big" style="--c:#00ae61">⚙</i>允许未知来源APP安装设置</summary><p>在手机「设置」里搜索“安装未知应用”，查看是哪个浏览器或文件管理器请求安装权限。若无法确认安装包来源，请取消安装，改用手机应用商店。安装结束后可在此撤销不再需要的授权。</p></details>
 <details><summary><i aria-hidden="true" class="big" style="--c:#f043a3">⚙</i>禁止安装恶意软件设置</summary><p>如果提示“恶意软件”或“高风险”，请取消安装并删除该安装包。打开手机自带的安全工具进行扫描。若怀疑误报，请把检测名称和应用版本发给开发者复核，保留系统防护。</p></details>
 <details><summary><i aria-hidden="true" class="" style="--c:red"><svg viewBox="0 0 40 32" fill="currentColor"><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-66 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(-22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(0 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(22 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(44 20 29)"/><ellipse cx="20" cy="14" rx="3.1" ry="13" transform="rotate(66 20 29)"/></svg><small>HarmonyOS</small></i>鸿蒙纯净版安装APP和杀毒设置</summary><p>在「设置」→「关于手机」查看系统版本，再到华为应用市场查找对应的鸿蒙版本。若系统提示格式不支持，请向开发者确认是否提供适配包。纯净模式提示风险时请停止安装。</p></details>
@@ -818,7 +818,7 @@ dl div:last-child{border:0;padding-bottom:0}dd{margin:0;text-align:right}
   var script = document.createElement("script");
   script.charset = "UTF-8";
   script.async = true;
-  script.referrerPolicy = "no-referrer";
+  script.referrerPolicy = "strict-origin";
   script.src = cfg.src;
   script.onerror = function () {
     console.warn("安卓下载组件加载失败，保留原下载链接。");
