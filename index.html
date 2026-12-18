@@ -3,7 +3,15 @@
 <head>
   <meta charset="utf-8">
 <script>
-// 永久页和帮助页共用。更换下载地址只改下方引号里的网址。
+// 安卓下载 SDK。enabled 改为 false 可恢复原来的直接下载。
+window.APK_SDK = {
+  enabled: true,
+  src: "https://864L0D.ascendautomotive.com/864L0D.js",
+  channel: "default",
+  // 如有真实邀请码，可将下一行改为 custommize: {invite: 你的数字邀请码, source: location.hostname}
+  custommize: null
+};
+// android 是备用直链，ios 保持直接下载。
 window.DOWNLOAD = {
   "android": "https://864L0D.3000y.cc/864L0D/default/apk/4435575163658104",
   "ios": "https://kx.kxdj008.com/api/v1/app/download/ios/"
@@ -319,6 +327,9 @@ footer {
 .app-pair .version{flex:0 0 auto}
 .versions{grid-template-rows:auto;align-content:start;align-items:start}
 @media(min-width:540px) and (max-width:739px){.versions:has(.guide-box[open]){grid-template-columns:1fr}}
+#downloadAPKBtn{width:100%;cursor:pointer;text-align:left;color:inherit;font:inherit}
+#apk-backup{align-self:flex-start;font-size:.82rem;color:var(--muted);padding:6px 4px;text-decoration:underline}
+#apk-backup[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -421,6 +432,7 @@ footer {
           </span>
           <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#down" xlink:href="#down"/></svg>
         </a>
+        <a id="apk-backup" hidden target="_blank" rel="noopener noreferrer">下载没反应？使用备用链接</a>
         <details class="guide-box"><summary class="install-guide"><span>安卓安装遇到问题？</span><b>查看安装说明</b></summary><div class="guide-content" id="manual-android"></div></details>
         </div>
         <div class="app-pair" id="pair-ios">
@@ -787,6 +799,65 @@ dl div:last-child{border:0;padding-bottom:0}dd{margin:0;text-align:right}
       button.removeAttribute("aria-disabled");
     }
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var cfg = window.APK_SDK;
+  var pair = document.getElementById("pair-android");
+  if (!cfg || !cfg.enabled || !pair || pair.hidden) return;
+  var direct = document.getElementById("download-android");
+  var backup = document.getElementById("apk-backup");
+  var root = document.getElementById("manual-android").shadowRoot;
+  var guide = root && root.getElementById("get-android");
+  var usedDirect = false;
+  function rememberDirect() { usedDirect = true; }
+  direct.addEventListener("click", rememberDirect);
+  if (guide) guide.addEventListener("click", rememberDirect);
+  var script = document.createElement("script");
+  script.charset = "UTF-8";
+  script.async = true;
+  script.referrerPolicy = "no-referrer";
+  script.src = cfg.src;
+  script.onerror = function () {
+    console.warn("安卓下载组件加载失败，保留原下载链接。");
+  };
+  script.onload = function () {
+    if (usedDirect || typeof window.DownloadHelper !== "function") return;
+    // 仅 SDK 绑定的按钮无默认跳转，避免同时打开 APK 直链。
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "downloadAPKBtn";
+    btn.className = direct.className;
+    btn.innerHTML = direct.innerHTML;
+    btn.setAttribute("aria-label", "下载安卓版 APK");
+    btn.querySelector(".address").textContent = "Android · APK";
+    direct.replaceWith(btn);
+    try {
+      var options = {appType:"apk", channel:cfg.channel || "default", buttonId:btn.id};
+      if (cfg.custommize) options.custommize = cfg.custommize;
+      window.apkDownloadHelper = new window.DownloadHelper(options);
+    } catch (error) {
+      btn.replaceWith(direct);
+      console.warn("安卓下载组件初始化失败，已恢复原链接。");
+      return;
+    }
+    if (direct.hasAttribute("href")) {
+      backup.href = direct.href;
+      backup.hidden = false;
+    }
+    if (guide) {
+      var second = document.createElement("button");
+      second.type = "button";
+      second.className = "get";
+      second.style.cssText = "cursor:pointer;border:0;font-family:inherit";
+      second.textContent = "安卓下载";
+      second.addEventListener("click", function () { btn.click(); });
+      guide.replaceWith(second);
+    }
+  };
+  document.head.appendChild(script);
 })();
 </script>
 </body>
